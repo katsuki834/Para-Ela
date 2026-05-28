@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumple Ela</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    background: #000000;
+    position:relative;
+}
+
+/* Fondo con gradientes y animación */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(236,72,153,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(56,189,248,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(25,118,210,0.1) 0%, transparent 50%);
+    animation: fondoAnim 8s ease-in-out infinite alternate;
+}
+
+@keyframes fondoAnim {
+    0% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Caja principal */
+.card{
+    position:relative;
+    width:90%;
+    max-width:700px;
+    background: #000000;
+    border: 2px solid #38bdf8;
+    border-radius: 30px;
+    overflow:hidden;
+    box-shadow: 
+        0 20px 40px rgba(56,189,248,0.2),
+        0 0 30px rgba(236,72,153,0.3);
+    backdrop-filter: blur(2px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 25px 50px rgba(56,189,248,0.3),
+        0 0 40px rgba(236,72,153,0.4);
+}
+
+/* Barra superior animada */
+.top-bar{
+    height: 6px;
+    background: linear-gradient(
+        90deg,
+        #ec4899,
+        #38bdf8,
+        #1e3a8a,
+        #38bdf8,
+        #ec4899
+    );
+    background-size: 200% 100%;
+    animation: gradienteMov 3s linear infinite;
+}
+
+@keyframes gradienteMov {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+/* Contenido */
+.content{
+    padding:50px;
+    position:relative;
+    z-index:2;
+}
+
+/* Etiqueta estilo moderna */
+.tag{
+    display:inline-block;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1.5px solid #ec4899;
+    color: #ec4899;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(-30px) rotate(-10deg);
+}
+
+.tag:hover {
+    background: #ec4899;
+    color: #000000;
+    border-color: #38bdf8;
+    transform: scale(1.05) rotate(0deg);
+}
+
+/* Título */
+h1{
+    font-size: 3.2rem;
+    color: white;
+    margin-bottom: 15px;
+    line-height:1.2;
+    text-shadow: 0 0 10px rgba(56,189,248,0.5);
+    opacity: 0;
+    transform: scale(0.5) rotateY(90deg);
+}
+
+.highlight{
+    color: #38bdf8;
+    position: relative;
+    display: inline-block;
+    animation: tituloAnim 1.5s ease infinite;
+}
+
+@keyframes tituloAnim {
+    0%, 100% {
+        text-shadow: 0 0 5px #38bdf8;
+    }
+    50% {
+        text-shadow: 0 0 20px #38bdf8, 0 0 5px #ec4899;
+    }
+}
+
+/* Nombre */
+.name{
+    color: #ec4899;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ec4899, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+/* Línea decorativa */
+.line{
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ec4899, #38bdf8, #1e3a8a);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    animation: lineaAnim 2s ease infinite alternate;
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+@keyframes lineaAnim {
+    from {
+        width: 100px;
+        opacity: 0.6;
+    }
+    to {
+        width: 150px;
+        opacity: 1;
+    }
+}
+
+/* Texto */
+p{
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 35px;
+    text-align: justify;
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+/* Botón sorpresa */
+.boton-sorpresa {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 25px auto;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    border: 2px solid #ec4899;
+    color: #ec4899;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.boton-sorpresa::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ec4899, #38bdf8);
+    transition: width 0.6s ease, height 0.6s ease, top 0.6s ease, left 0.6s ease;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.boton-sorpresa:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.boton-sorpresa:hover {
+    color: #000000;
+    border-color: #38bdf8;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(236,72,153,0.6);
+}
+
+/* MODAL DE SORPRESA - VERSIÓN MÁS PEQUEÑA */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInModal 0.5s ease;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(5px);
+    }
+}
+
+.modal-contenido {
+    background: linear-gradient(135deg, #000000, #0a0a2a);
+    border: 3px solid #ec4899;
+    border-radius: 35px;
+    padding: 25px 30px;
+    max-width: 420px;
+    width: 85%;
+    text-align: center;
+    position: relative;
+    animation: entradaModal 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 0 40px rgba(236,72,153,0.5), 0 0 20px rgba(56,189,248,0.3);
+}
+
+@keyframes entradaModal {
+    from {
+        transform: scale(0) rotate(-360deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 32px;
+    color: #ec4899;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.cerrar-modal:hover {
+    color: #38bdf8;
+    transform: rotate(180deg) scale(1.2);
+    background: rgba(56,189,248,0.2);
+}
+
+.modal h2 {
+    color: #38bdf8;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    animation: latir 1s ease infinite;
+}
+
+@keyframes latir {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 10px #ec4899;
+    }
+}
+
+.mensaje-sorpresa {
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 12px 0;
+    background: rgba(236,72,153,0.08);
+    padding: 12px 15px;
+    border-radius: 20px;
+    border-left: 3px solid #ec4899;
+    border-right: 3px solid #38bdf8;
+}
+
+.mensaje-sorpresa strong {
+    color: #ec4899;
+    font-size: 1.05rem;
+}
+
+.globo-texto {
+    position: relative;
+    display: inline-block;
+    animation: flotarGlobo 3s ease infinite;
+}
+
+@keyframes flotarGlobo {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.corazones-animados {
+    font-size: 2rem;
+    margin: 10px 0;
+    animation: latirCorazones 1.5s ease infinite;
+}
+
+@keyframes latirCorazones {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.estrellas-sorpresa {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 1.3rem;
+}
+
+.estrella {
+    animation: girarEstrella 2s linear infinite;
+}
+
+@keyframes girarEstrella {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Firma */
+.signature{
+    display:flex;
+    align-items:center;
+    gap: 15px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.signature:hover {
+    transform: translateX(5px);
+}
+
+/* Círculo animado */
+.circle{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ec4899, #38bdf8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    animation: girar 4s linear infinite;
+}
+
+@keyframes girar {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.circle:hover {
+    transform: scale(1.1) rotate(360deg);
+    box-shadow: 0 0 15px #ec4899;
+}
+
+/* Partículas flotantes */
+.particula {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ec4899;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: flotar 6s ease-in infinite;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media(max-width:700px){
+    .content{
+        padding: 30px;
+    }
+    h1{
+        font-size: 2.3rem;
+    }
+    .tag {
+        font-size: 0.7rem;
+        padding: 6px 15px;
+    }
+    .boton-sorpresa {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+    .modal-contenido {
+        padding: 20px 20px;
+        max-width: 350px;
+        width: 90%;
+    }
+    .modal h2 {
+        font-size: 1.2rem;
+    }
+    .mensaje-sorpresa {
+        font-size: 0.85rem;
+        padding: 10px 12px;
+    }
+    .mensaje-sorpresa strong {
+        font-size: 0.95rem;
+    }
+    .corazones-animados {
+        font-size: 1.6rem;
+    }
+}
+
+/* Efecto de brillo en bordes */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ec4899, #38bdf8, #1e3a8a, #38bdf8, #ec4899);
+    border-radius: 30px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card:hover::before {
+    opacity: 0.5;
+}
+
+</style>
+</head>
+
+<script>
+    let clave = "";
+    while (clave !== "220525") { // Cambia "1234" por la contraseña que tú quieras
+        clave = prompt("Ingrese la contraseña:");
+        if (clave === null) {
+            // Si la persona cancela, la página se queda en blanco
+            document.body.innerHTML = "<h1>Acceso denegado.</h1>";
+            break;
+        }
+    }
+</script>
+
+<body>
+
+<div class="card" id="carta">
+
+    <div class="top-bar"></div>
+
+    <div class="content">
+
+        <div class="tag" id="tagAnim">
+            ✦ MENSAJE ESPECIAL ✦
+        </div>
+
+        <h1 id="tituloAnim">
+            Feliz <span class="highlight">Cumpleaños</span>
+        </h1>
+
+        <div class="line" id="lineaAnim"></div>
+
+        <span class="name" id="nombreAnim">
+            RUTH FIORELLA SANCHEZ ORRALA
+        </span>
+
+        <p id="textoAnim">
+            Hoy no es un día cualquiera,
+            porque celebra el nacimiento de una persona increíble.
+            <br><br>
+
+            Deseo que cada meta que tengas se convierta en realidad,
+            que nunca te falten motivos para sonreír
+            y que siempre encuentres felicidad en cada paso que des.
+            <br><br>
+
+            Nunca olvides lo increíble que eres
+            y lo mucho que puedes lograr.
+            Gracias por iluminar mis días
+            y por ser alguien tan especial.
+            ✨
+        </p>
+
+        <!-- BOTÓN SORPRESA -->
+        <button class="boton-sorpresa" id="btnSorpresa">
+             HAZ CLICK PARA UNA SORPRESA.
+        </button>
+
+        <div class="signature" id="firmaAnim">
+
+            <div class="circle" id="circuloAnim">
+                EM
+            </div>
+
+            <span>
+                Con cariño, Elias 💙
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL DE SORPRESA - VERSIÓN MÁS PEQUEÑA -->
+<div id="modalSorpresa" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar-modal">&times;</span>
+        
+        <div class="corazones-animados">
+            💖💙💖
+        </div>
+        
+        <h2>🌟 ¡SORPRESA XD! 🌟</h2>
+        
+        <div class="mensaje-sorpresa">
+            <div class="globo-texto">
+                ✨ <strong>Para la persona más especial:</strong> ✨
+            </div>
+            <br>
+            <strong style="color:#38bdf8; font-size:1.1rem;">FIORELLA</strong>
+            <br><br>
+            🌸 <strong>El universo se viste de gala</strong> porque hoy <strong style="color:#ec4899">nació una estrella</strong> que ilumina todo a su paso. 🌸
+            <br><br>
+            💫 Que cada amanecer te traiga <strong>nuevas razones para brillar</strong> 💫
+            <br><br>
+            🎂 <strong style="color:#ec4899">¡DISFRUTA TU DÍA ESPECIAL!</strong> 🎂
+            <br><br>
+            💕 <em>Eres única y valiosa, Te quiero Ela</em> 💕
+        </div>
+        
+        <div class="estrellas-sorpresa">
+            <span class="estrella">⭐</span>
+            <span class="estrella">✨</span>
+            <span class="estrella">🌟</span>
+            <span class="estrella">✨</span>
+            <span class="estrella">⭐</span>
+        </div>
+        
+        <div class="corazones-animados" style="font-size:1.5rem; margin-top:12px;">
+            💝🎈🎁💝
+        </div>
+    </div>
+</div>
+
+<script>
+    // Crear partículas flotantes
+    function crearParticulas() {
+        const numeroParticulas = 60;
+        for (let i = 0; i < numeroParticulas; i++) {
+            const particula = document.createElement('div');
+            particula.classList.add('particula');
+            
+            // Posición inicial aleatoria
+            particula.style.left = Math.random() * 100 + '%';
+            particula.style.animationDelay = Math.random() * 5 + 's';
+            particula.style.animationDuration = 4 + Math.random() * 4 + 's';
+            
+            // Colores alternados
+            const colores = ['#ec4899', '#38bdf8', '#1e3a8a'];
+            particula.style.background = colores[Math.floor(Math.random() * colores.length)];
+            particula.style.width = (Math.random() * 6 + 2) + 'px';
+            particula.style.height = particula.style.width;
+            
+            document.body.appendChild(particula);
+        }
+    }
+    
+    // ANIMACIÓN DE ENTRADA MEJORADA
+    function animarEntrada() {
+        const tag = document.getElementById('tagAnim');
+        const titulo = document.getElementById('tituloAnim');
+        const linea = document.getElementById('lineaAnim');
+        const nombre = document.getElementById('nombreAnim');
+        const texto = document.getElementById('textoAnim');
+        const boton = document.getElementById('btnSorpresa');
+        const firma = document.getElementById('firmaAnim');
+        
+        // Resetear estilos
+        tag.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        titulo.style.transition = 'all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        linea.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        nombre.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        texto.style.transition = 'all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        boton.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        firma.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        
+        // Secuencia de animación
+        setTimeout(() => {
+            tag.style.opacity = '1';
+            tag.style.transform = 'translateY(0) rotate(0deg)';
+        }, 100);
+        
+        setTimeout(() => {
+            titulo.style.opacity = '1';
+            titulo.style.transform = 'scale(1) rotateY(0deg)';
+        }, 300);
+        
+        setTimeout(() => {
+            linea.style.opacity = '1';
+            linea.style.transform = 'scaleX(1)';
+        }, 500);
+        
+        setTimeout(() => {
+            nombre.style.opacity = '1';
+            nombre.style.transform = 'translateX(0)';
+        }, 700);
+        
+        setTimeout(() => {
+            texto.style.opacity = '1';
+            texto.style.transform = 'translateX(0)';
+        }, 900);
+        
+        setTimeout(() => {
+            boton.style.opacity = '1';
+            boton.style.transform = 'scale(1)';
+        }, 1100);
+        
+        setTimeout(() => {
+            firma.style.opacity = '1';
+            firma.style.transform = 'translateY(0)';
+        }, 1300);
+    }
+    
+    // Modal y sorpresa
+    const modal = document.getElementById('modalSorpresa');
+    const btnSorpresa = document.getElementById('btnSorpresa');
+    const cerrarModal = document.querySelector('.cerrar-modal');
+    
+    // Función para mostrar sorpresa con animación adicional
+    function mostrarSorpresa() {
+        modal.style.display = 'flex';
+        
+        // Crear confeti más abundante
+        crearConfeti();
+        
+        // Crear fuegos artificiales virtuales
+        crearFuegosArtificiales();
+        
+        // Reproducir sonido virtual (vibración si es móvil)
+        if ('vibrate' in navigator) {
+            navigator.vibrate([200, 100, 200]);
+        }
+        
+        // Cambiar texto del botón temporalmente
+        const textoOriginal = btnSorpresa.innerHTML;
+        btnSorpresa.innerHTML = '🎉 ¡MAGIA DESBLOQUEADA! 🎉';
+        setTimeout(() => {
+            btnSorpresa.innerHTML = textoOriginal;
+        }, 2000);
+    }
+    
+    // Función para crear confeti
+    function crearConfeti() {
+        const coloresConfeti = ['#ec4899', '#38bdf8', '#1e3a8a', '#ffffff', '#ff69b4', '#87ceeb'];
+        for (let i = 0; i < 150; i++) {
+            const confeti = document.createElement('div');
+            confeti.style.position = 'fixed';
+            confeti.style.width = Math.random() * 10 + 4 + 'px';
+            confeti.style.height = Math.random() * 10 + 4 + 'px';
+            confeti.style.backgroundColor = coloresConfeti[Math.floor(Math.random() * coloresConfeti.length)];
+            confeti.style.left = Math.random() * 100 + '%';
+            confeti.style.top = '-20px';
+            confeti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+            confeti.style.zIndex = '1001';
+            confeti.style.pointerEvents = 'none';
+            confeti.style.animation = `caerConfeti ${Math.random() * 2 + 2}s linear forwards`;
+            
+            document.body.appendChild(confeti);
+            
+            setTimeout(() => {
+                confeti.remove();
+            }, 3000);
+        }
+    }
+    
+    // Función para crear fuegos artificiales
+    function crearFuegosArtificiales() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const fuego = document.createElement('div');
+                fuego.style.position = 'fixed';
+                fuego.style.width = '6px';
+                fuego.style.height = '6px';
+                fuego.style.backgroundColor = ['#ec4899', '#38bdf8', '#1e3a8a'][Math.floor(Math.random() * 3)];
+                fuego.style.left = Math.random() * 100 + '%';
+                fuego.style.bottom = '0px';
+                fuego.style.borderRadius = '50%';
+                fuego.style.zIndex = '1001';
+                fuego.style.pointerEvents = 'none';
+                fuego.style.animation = `subirFuego ${Math.random() * 1 + 1}s ease-out forwards`;
+                
+                document.body.appendChild(fuego);
+                
+                setTimeout(() => {
+                    fuego.remove();
+                }, 2000);
+            }, i * 100);
+        }
+    }
+    
+    // Agregar keyframes para el confeti y fuegos
+    const styleAnim = document.createElement('style');
+    styleAnim.textContent = `
+        @keyframes caerConfeti {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes subirFuego {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-50vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(styleAnim);
+    
+    // Evento para el botón
+    btnSorpresa.addEventListener('click', mostrarSorpresa);
+    
+    // Cerrar modal
+    cerrarModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    
+    // Cerrar modal al hacer clic fuera
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+    
+    // Efecto hover en la tarjeta
+    const carta = document.getElementById('carta');
+    carta.addEventListener('mouseenter', () => {
+        carta.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
+    });
+    
+    // Iniciar animación de entrada al cargar
+    window.addEventListener('load', () => {
+        crearParticulas();
+        animarEntrada();
+        
+        // Efecto de brillo en el título
+        const titulo = document.querySelector('.highlight');
+        setInterval(() => {
+            titulo.style.animation = 'none';
+            setTimeout(() => {
+                titulo.style.animation = 'tituloAnim 1.5s ease';
+            }, 10);
+        }, 3000);
+    });
+    
+    // Efecto click en la firma
+    const firma = document.getElementById('firmaAnim');
+    firma.addEventListener('click', () => {
+        const mensajes = [
+            '✨ ¡Eres increíble! ✨',
+            '💖 Siempre especial 💖',
+            '🌟 Brillas con luz propia 🌟',
+            '🎉 Felicidades otra vez 🎉',
+            '💙 Te aprecio mucho 💙'
+        ];
+        const msg = mensajes[Math.floor(Math.random() * mensajes.length)];
+        
+        // Crear notificación flotante
+        const notificacion = document.createElement('div');
+        notificacion.textContent = msg;
+        notificacion.style.position = 'fixed';
+        notificacion.style.bottom = '20px';
+        notificacion.style.left = '50%';
+        notificacion.style.transform = 'translateX(-50%)';
+        notificacion.style.background = '#1e3a8a';
+        notificacion.style.color = '#ec4899';
+        notificacion.style.padding = '12px 24px';
+        notificacion.style.borderRadius = '50px';
+        notificacion.style.border = '2px solid #38bdf8';
+        notificacion.style.fontWeight = 'bold';
+        notificacion.style.zIndex = '1000';
+        notificacion.style.fontFamily = 'sans-serif';
+        notificacion.style.boxShadow = '0 0 20px rgba(56,189,248,0.5)';
+        notificacion.style.animation = 'fadeInOut 2s ease';
+        
+        document.body.appendChild(notificacion);
+        
+        setTimeout(() => {
+            notificacion.remove();
+        }, 2000);
+    });
+    
+    // Efecto hover en el círculo
+    const circulo = document.getElementById('circuloAnim');
+    circulo.addEventListener('mouseenter', () => {
+        circulo.style.transform = 'scale(1.2) rotate(360deg)';
+        circulo.style.boxShadow = '0 0 20px #ec4899';
+    });
+    
+    circulo.addEventListener('mouseleave', () => {
+        circulo.style.transform = 'scale(1) rotate(0deg)';
+        circulo.style.boxShadow = 'none';
+    });
+    
+    // CSS para la animación de la notificación
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            15% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            85% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>
